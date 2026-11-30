@@ -22,9 +22,28 @@ body {
 #page-header.full_page {
   height: 78vh !important;
   min-height: 520px;
-  background: url('/img/coast-hero.png') center 55% / cover !important;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #12191d !important;
+}
+#page-header.full_page:after {
+  content: "";
+  display: block !important;
+  position: absolute;
+  inset: -5%;
+  z-index: -2;
+  background: url('/img/coast-hero.png') center 55% / cover no-repeat;
+  animation: hero-drift 28s cubic-bezier(.45, 0, .55, 1) infinite alternate;
+  pointer-events: none;
+}
+@keyframes hero-drift {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.08) translate3d(-1%, -0.5%, 0); }
 }
 #page-header.full_page:before {
+  z-index: -1;
+  pointer-events: none;
   display: block !important;
   background: rgba(8, 18, 23, .38) !important;
 }
@@ -92,6 +111,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #d8b47d; outline-offs
   #nav { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  #page-header.full_page:after { animation: none; }
   *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
@@ -106,4 +126,5 @@ a:focus-visible, button:focus-visible { outline: 3px solid #d8b47d; outline-offs
 #article-container figure.highlight, #article-container pre {
   border-radius: 0 !important;
 }
+
 
