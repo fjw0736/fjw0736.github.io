@@ -128,3 +128,25 @@ a:focus-visible, button:focus-visible { outline: 3px solid #d8b47d; outline-offs
 }
 
 
+
+/* Shared interaction colour and restrained motion */
+:root { --accent: #d8b47d; --accent-hover: #efd2a3; }
+#nav .site-page:after { background: var(--accent); }
+#nav a:hover, #nav .site-page:hover, #nav #site-name:hover,
+#aside-content a:hover, #article-container a:hover,
+#recent-posts > .recent-post-item .article-title:hover { color: var(--accent-hover) !important; }
+#pagination .page-number.current, #pagination .page-number:hover,
+#pagination .extend:hover, #rightside > div > button:hover,
+#rightside > div > a:hover { background: var(--accent) !important; color: #171719 !important; }
+::selection { background: #d8b47d; color: #171719; }
+a, button, #pagination .page-number, #pagination .extend {
+  transition: color 250ms cubic-bezier(.22, 1, .36, 1), background-color 250ms cubic-bezier(.22, 1, .36, 1), opacity 250ms cubic-bezier(.22, 1, .36, 1);
+}
+#rightside > div > button, #rightside > div > a {
+  transition: background-color 250ms cubic-bezier(.22, 1, .36, 1), transform 250ms cubic-bezier(.22, 1, .36, 1);
+}
+#rightside > div > button:hover, #rightside > div > a:hover { transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) {
+  a, button, #pagination .page-number, #pagination .extend, #rightside > div > a { transition: none; }
+  #rightside > div > button:hover, #rightside > div > a:hover { transform: none; }
+}
