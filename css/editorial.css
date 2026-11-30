@@ -1,0 +1,109 @@
+/* Theme tokens and page foundation */
+:root {
+  --theme-color: #d8b47d;
+  --font-color: #e8e8df;
+  --card-bg: #242426;
+  --text-bg-hover: #323235;
+}
+
+body {
+  background: #171719;
+  color: #e3e8e2;
+  font-family: "Times New Roman", "Songti SC", "STSong", "SimSun", serif;
+}
+
+/* Header and navigation */
+#page-header {
+  background: #202022 !important;
+  border-bottom: 1px solid #414143;
+}
+#page-header:before, #page-header:after { display: none !important; }
+#page-header:not(.full_page) { background: #262628 !important; }
+#page-header.full_page {
+  height: 78vh !important;
+  min-height: 520px;
+  background: url('/img/coast-hero.png') center 55% / cover !important;
+}
+#page-header.full_page:before {
+  display: block !important;
+  background: rgba(8, 18, 23, .38) !important;
+}
+#page-header #site-info { top: 48%; padding: 0 24px; }
+#site-title {
+  color: #fff !important;
+  font-size: clamp(3rem, 7vw, 5rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: -.04em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .2) !important;
+}
+#site-subtitle {
+  color: #f4eee2 !important;
+  font-size: 1rem !important;
+  letter-spacing: .12em;
+  text-shadow: none !important;
+}
+#page-header #scroll-down { color: #fff; }
+#nav { padding: 24px 7%; background: transparent !important; border: 0; box-shadow: none !important; }
+#nav a, #nav .site-page, #nav #site-name { color: #fff !important; text-shadow: none !important; }
+#nav #site-name { font-weight: 600; }
+#nav .site-page:after { background: #fd8c73; }
+
+/* Article list and sidebar */
+.layout { max-width: 1200px; padding: 64px 24px; }
+#recent-posts > .recent-post-item {
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #414143;
+  border-radius: 0;
+  box-shadow: none;
+}
+#recent-posts > .recent-post-item > .recent-post-info { width: 100%; padding: 32px 8px; }
+#recent-posts > .recent-post-item .article-title { color: #e9ede6; font-size: 1.5rem; font-weight: 600; line-height: 1.4; }
+#recent-posts > .recent-post-item .content { color: #b8b8b5; line-height: 1.6; margin-top: 8px; }
+.article-meta-wrap, .article-meta-wrap a { color: #b8b8b5 !important; font-size: .875rem; }
+#aside-content .card-widget, .layout > div:first-child:not(.recent-posts) {
+  background: #242426;
+  border: 1px solid #414143;
+  border-radius: 0;
+  box-shadow: none;
+}
+#aside-content .card-widget { padding: 24px; }
+#aside-content .item-headline { font-weight: 600; color: #e8e8df; }
+
+/* Reading and interaction */
+a:hover, #recent-posts > .recent-post-item .article-title:hover { color: #e1c092 !important; text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 3px solid #d8b47d; outline-offset: 3px; }
+#post { line-height: 1.75; }
+#article-container h1, #article-container h2, #article-container h3 { color: #e8e8df; font-weight: 600; }
+#article-container a { color: #d8b47d; }
+#rightside > div > button, #rightside > div > a { background: #414143; }
+#footer { background: #202022 !important; color: #e4e8e4; border: 0; }
+#footer:before { display: none; }
+#footer a { color: #fff; }
+
+@media (max-width: 768px) {
+  #page-header.full_page { height: 70vh !important; min-height: 480px; }
+  #site-title { font-size: 3rem !important; }
+  .layout { padding: 32px 16px; }
+  #recent-posts > .recent-post-item > .recent-post-info { padding: 24px 8px; }
+  #nav { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+
+/* Square edges and literary typography */
+#site-title, #site-subtitle, #nav, #article-container, button, input, textarea {
+  font-family: "Times New Roman", "Songti SC", "STSong", "SimSun", serif;
+}
+#aside-content .card-widget, .layout > div:first-child:not(.recent-posts),
+#recent-posts > .recent-post-item, #pagination a, #pagination span,
+#rightside > div > button, #rightside > div > a,
+#article-container figure.highlight, #article-container pre {
+  border-radius: 0 !important;
+}
+
