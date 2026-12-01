@@ -500,3 +500,38 @@ a, button, #pagination .page-number, #pagination .extend {
 /* Localhost counters belong to a shared preview host, not this blog. */
 .local-preview .webinfo-item:has(#busuanzi_value_site_uv),
 .local-preview .webinfo-item:has(#busuanzi_value_site_pv) { display: none; }
+
+/* Contact controls */
+#aside-content .contact-buttons { display: flex; justify-content: center; gap: 8px; margin: 14px auto 0; }
+#aside-content .contact-popover { position: relative; }
+#aside-content .contact-popover summary {
+  cursor: pointer; list-style: none; border: 1px solid #66563f;
+  padding: 4px 8px; color: #d8b47d; font-size: .75rem; line-height: 1.25;
+}
+#aside-content .contact-popover summary::-webkit-details-marker { display: none; }
+#aside-content .contact-popover summary:hover,
+#aside-content .contact-popover[open] summary { background: #d8b47d; color: #171719; }
+#aside-content .contact-popover summary:focus-visible { outline: 3px solid #d8b47d; outline-offset: 3px; }
+#aside-content .contact-popup {
+  position: absolute; z-index: 10; top: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%); width: max-content; max-width: min(220px, 75vw);
+  padding: 10px 12px; background: #292724; border: 1px solid #66563f;
+  color: #e8e3d9; font-size: .875rem; box-shadow: 0 8px 20px rgba(0,0,0,.35);
+}
+#aside-content .contact-popup strong { color: #dfc8a5; overflow-wrap: anywhere; }
+
+/* A single aligned row of contact actions. */
+#aside-content .card-info { display: grid; grid-template-columns: repeat(3, max-content); justify-content: center; column-gap: 8px; }
+#aside-content .card-info:before, #aside-content .card-info .avatar-img,
+#aside-content .card-info .author-info-name, #aside-content .card-info .author-info-description > p { grid-column: 1 / -1; }
+#aside-content .card-info:before { justify-self: stretch; }
+#aside-content .card-info .author-info-description, #aside-content .contact-buttons { display: contents; }
+#aside-content .card-info #card-info-btn { grid-column: 1; grid-row: 5; margin: 12px 0 0; }
+#aside-content .contact-popover { grid-row: 5; margin-top: 12px; align-self: start; }
+#aside-content .contact-popover:nth-child(1) { grid-column: 2; }
+#aside-content .contact-popover:nth-child(2) { grid-column: 3; }
+#aside-content .contact-popover summary { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Allow contact popovers to extend beyond the profile card. */
+#aside-content .card-info { overflow: visible; position: relative; z-index: 2; }
+#aside-content .contact-popover[open] { z-index: 20; }
