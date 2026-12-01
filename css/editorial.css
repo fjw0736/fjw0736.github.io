@@ -456,3 +456,47 @@ a, button, #pagination .page-number, #pagination .extend {
   #nav { padding: 12px 16px; }
   #post .relatedPosts .pagination-related { width: calc(50% - 6px); }
 }
+
+#aside-content .card-contact {
+  background: transparent !important;
+  border: 0;
+  border-top: 1px solid #51483d;
+  border-radius: 0;
+  padding: 24px 4px 28px;
+  box-shadow: none;
+}
+#aside-content .card-contact .contact-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  color: #b8b8b5;
+  overflow-wrap: anywhere;
+}
+#aside-content .card-contact .contact-row span:last-child { color: #dfc8a5; text-align: right; }
+
+/* Unified profile and navigation */
+#aside-content .card-info:before { padding-left: 5px; }
+#aside-content .card-info .author-info-description > p { text-align: center; margin: 8px 0 12px; }
+#aside-content .card-info .profile-contact { max-width: 220px; margin: 0 auto; text-align: left; }
+#aside-content .card-info .profile-contact > div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+#aside-content .card-info .profile-contact span:last-child { color: #dfc8a5; overflow-wrap: anywhere; }
+#aside-content .card-info #card-info-btn { display: flex; width: fit-content; margin: 16px auto 0; }
+#nav .menus_items .menus_item:hover > .site-page,
+#nav .menus_items .menus_item:hover > .site-page i,
+#nav .menus_items .menus_item .site-page:hover,
+#nav .menus_items .menus_item .site-page:hover i { color: #efd2a3 !important; }
+#nav .menus_items .menus_item .site-page:after { background-color: #d8b47d !important; }
+
+/* A more immersive landing viewport */
+#page-header.full_page { height: 92vh !important; min-height: 600px; }
+@media (max-width: 768px) {
+  #page-header.full_page { height: 82svh !important; min-height: 460px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #page-header.full_page { height: 100svh !important; min-height: 0; }
+}
+
+/* Localhost counters belong to a shared preview host, not this blog. */
+.local-preview .webinfo-item:has(#busuanzi_value_site_uv),
+.local-preview .webinfo-item:has(#busuanzi_value_site_pv) { display: none; }
