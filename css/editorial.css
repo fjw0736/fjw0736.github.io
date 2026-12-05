@@ -20,34 +20,79 @@ body {
 #page-header:before, #page-header:after { display: none !important; }
 #page-header:not(.full_page) { background: #262628 !important; }
 #page-header.full_page {
-  height: 78vh !important;
-  min-height: 520px;
+  height: 92vh !important;
+  min-height: 600px;
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: #12191d !important;
+  background: #080808 !important;
+  border-bottom: 0;
 }
+/* MICrONS mouse visual cortex reconstruction: Allen Institute.
+   Nature 640, issue 8058: https://www.natureasia.com/ja-jp/nature/highlights/130124 */
 #page-header.full_page:after {
   content: "";
   display: block !important;
   position: absolute;
-  inset: -5%;
+  inset: 0;
   z-index: -2;
-  background: url('/img/coast-hero.png') center 55% / cover no-repeat;
-  animation: hero-drift 16s cubic-bezier(.45, 0, .55, 1) infinite alternate;
+  background: url('/img/microns-hero.jpg') 95% 48% / min(54vw, 94vh) auto no-repeat;
+  mix-blend-mode: screen;
+  filter: invert(1) hue-rotate(180deg) saturate(.72);
+  opacity: .76;
+  transform-origin: 72% 48%;
+  transform: perspective(850px) rotateX(var(--hero-pitch, 0deg)) rotateY(var(--hero-yaw, 0deg));
+  transition: transform .45s ease-out;
+  animation: hero-approach 7s ease-out both;
   pointer-events: none;
 }
-@keyframes hero-drift {
-  from { transform: scale(1) translate3d(0, 0, 0); }
-  to { transform: scale(1.14) translate3d(-2%, -1%, 0); }
+@keyframes hero-approach {
+  from { scale: .96; opacity: .60; }
+  to { scale: 1; opacity: .76; }
 }
 #page-header.full_page:before {
+  content: "";
+  position: absolute;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
   display: block !important;
-  background: rgba(8, 18, 23, .38) !important;
+  background: linear-gradient(to bottom, rgba(8, 8, 8, .48), transparent 23%, transparent 75%, #080808) !important;
 }
-#page-header #site-info { top: 48%; padding: 0 24px; }
+#page-header.full_page #site-info {
+  top: 44%;
+  width: auto;
+  max-width: 44%;
+  padding: 0;
+  inset-inline-start: 7%;
+  animation: hero-title-enter .85s ease-out both;
+}
+@keyframes hero-title-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.pointer-trail {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pointer-trail-wireframe {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  translate: -50% -50%;
+}
+.pointer-trail-wireframe > path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: .55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
 #site-title {
   color: #fff !important;
   font-size: clamp(3rem, 7vw, 5rem) !important;
@@ -65,7 +110,6 @@ body {
 #nav { padding: 24px 7%; background: transparent !important; border: 0; box-shadow: none !important; }
 #nav a, #nav .site-page, #nav #site-name { color: #fff !important; text-shadow: none !important; }
 #nav #site-name { font-weight: 600; }
-#nav .site-page:after { background: #fd8c73; }
 
 /* Article list and sidebar */
 .layout { max-width: 1200px; padding: 64px 24px; }
@@ -104,14 +148,16 @@ a:focus-visible, button:focus-visible { outline: 3px solid #d8b47d; outline-offs
 #footer a { color: #fff; }
 
 @media (max-width: 768px) {
-  #page-header.full_page { height: 70vh !important; min-height: 480px; }
   #site-title { font-size: 3rem !important; }
   .layout { padding: 32px 16px; }
   #recent-posts > .recent-post-item > .recent-post-info { padding: 24px 8px; }
   #nav { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #page-header.full_page:after { animation: none; }
+  #page-header.full_page:after { transform: none; transition: none; }
+  #page-header.full_page:after,
+  #page-header.full_page #site-info { animation: none; }
+  .pointer-trail { display: none; }
   *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
@@ -131,7 +177,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid #d8b47d; outline-offs
 
 /* Shared interaction colour and restrained motion */
 :root { --accent: #d8b47d; --accent-hover: #efd2a3; }
-#nav .site-page:after { background: var(--accent); }
 #nav a:hover, #nav .site-page:hover, #nav #site-name:hover,
 #aside-content a:hover, #article-container a:hover,
 #recent-posts > .recent-post-item .article-title:hover { color: var(--accent-hover) !important; }
@@ -163,21 +208,6 @@ a, button, #pagination .page-number, #pagination .extend {
 #post .post-meta__tags:hover { background: #d8b47d !important; color: #171719 !important; }
 #aside-content .card-tag-cloud a:hover, #tag .tag-cloud-list a:hover,
 #post .post-copyright a:hover { color: #f2d9ae !important; }
-
-/* A softly flickering window over the slowly drifting coastal scene. */
-#page-header.full_page:before {
-  background: radial-gradient(ellipse at 93% 49%, rgba(255, 174, 72, .36), transparent 25%), rgba(8, 18, 23, .38) !important;
-  animation: window-glow 3.8s ease-in-out infinite alternate;
-}
-@keyframes window-glow {
-  0%, 100% { opacity: .65; }
-  38% { opacity: 1; }
-  42% { opacity: .72; }
-  70% { opacity: .98; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #page-header.full_page:before { animation: none; }
-}
 
 /* Archive and tag timelines */
 .article-sort { border-left-color: #8e785a; }
@@ -394,6 +424,35 @@ a, button, #pagination .page-number, #pagination .extend {
   overflow: hidden;
 }
 #aside-content .card-info .avatar-img img { width: 100%; height: 100%; object-fit: cover; }
+:is(#aside-content .card-info, #sidebar-menus) .avatar-img {
+  position: relative;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .28);
+  transition: transform 240ms ease-out, box-shadow 240ms ease-out;
+}
+:is(#aside-content .card-info, #sidebar-menus) .avatar-img img:hover {
+  transform: none;
+}
+:is(#aside-content .card-info, #sidebar-menus) .avatar-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 1px 1px 2px rgba(255, 238, 213, .48), inset -1px -2px 3px rgba(0, 0, 0, .46);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease-out;
+}
+@media (hover: hover) {
+  :is(#aside-content .card-info, #sidebar-menus) .avatar-img:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, .46), 0 0 0 1px rgba(216, 180, 125, .22);
+  }
+  :is(#aside-content .card-info, #sidebar-menus) .avatar-img:hover::after { opacity: 1; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(#aside-content .card-info, #sidebar-menus) .avatar-img:hover {
+    transform: translateY(-3px) scale(1.025);
+  }
+}
 #aside-content .card-info #card-info-btn {
   display: inline-flex;
   align-items: center;
@@ -444,7 +503,6 @@ a, button, #pagination .page-number, #pagination .extend {
   #aside-content { margin-top: 32px; }
 }
 @media (max-width: 768px) {
-  #page-header.full_page { height: 68svh !important; min-height: 360px; }
   #site-title { font-size: clamp(2.25rem, 10vw, 3rem) !important; line-height: 1.1; overflow-wrap: anywhere; }
   #site-subtitle { font-size: .875rem !important; }
   .layout { padding: 24px 16px; }
@@ -486,15 +544,32 @@ a, button, #pagination .page-number, #pagination .extend {
 #nav .menus_items .menus_item:hover > .site-page i,
 #nav .menus_items .menus_item .site-page:hover,
 #nav .menus_items .menus_item .site-page:hover i { color: #efd2a3 !important; }
-#nav .menus_items .menus_item .site-page:after { background-color: #d8b47d !important; }
+#nav .menus_items .site-page:hover,
+#nav .menus_items .site-page:focus-visible { text-decoration: none; }
+#nav .menus_items .site-page::after { content: none; }
 
-/* A more immersive landing viewport */
-#page-header.full_page { height: 92vh !important; min-height: 600px; }
 @media (max-width: 768px) {
   #page-header.full_page { height: 82svh !important; min-height: 460px; }
+  #page-header.full_page:after {
+    background-position: center 42%;
+    background-size: min(100vw, 96svh) auto;
+    transform-origin: center 43%;
+  }
+  #page-header.full_page #site-info {
+    top: 70%;
+    inset-inline: 0;
+    max-width: none;
+    padding-inline: 24px;
+  }
 }
 @media (max-height: 500px) and (orientation: landscape) {
   #page-header.full_page { height: 100svh !important; min-height: 0; }
+  #page-header.full_page:after {
+    background-position: 95% center;
+    background-size: min(54vw, 140svh) auto;
+    transform-origin: 72% center;
+  }
+  #page-header.full_page #site-info { top: 42%; inset-inline: 7% auto; max-width: 44%; padding: 0; }
 }
 
 /* Localhost counters belong to a shared preview host, not this blog. */
@@ -536,30 +611,9 @@ a, button, #pagination .page-number, #pagination .extend {
 #aside-content .card-info { overflow: visible; position: relative; z-index: 2; }
 #aside-content .contact-popover[open] { z-index: 20; }
 
-/* Fade the coastal hero into the dark reading area. */
-#page-header.full_page {
-  background-color: #080808 !important;
-  border-bottom: 0;
-}
-#page-header.full_page:after {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
-}
-@media (max-width: 768px) {
-  #page-header.full_page:after {
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
-  }
-}
-
 /* Match the hero fade and the reading area to the same solid surface. */
 #web_bg { background: #080808 !important; }
 #web_bg:before { background: transparent !important; }
-#page-header.full_page { background: #080808 !important; }
-#page-header.full_page:after {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.88) 25%, rgba(0,0,0,.62) 50%, rgba(0,0,0,.28) 72%, transparent 90%);
-  mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.88) 25%, rgba(0,0,0,.62) 50%, rgba(0,0,0,.28) 72%, transparent 90%);
-}
 
 
 #footer .footer-other { padding: 16px 20px; }
