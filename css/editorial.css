@@ -140,6 +140,10 @@ body {
 a:hover, #recent-posts > .recent-post-item .article-title:hover { color: #e1c092 !important; text-decoration: underline; }
 a:focus-visible, button:focus-visible { outline: 3px solid #d8b47d; outline-offset: 3px; }
 #post { line-height: 1.75; }
+#post > #post-info .post-title {
+  color: var(--accent);
+  border-bottom-color: currentColor;
+}
 #article-container h1, #article-container h2, #article-container h3 { color: #e8e8df; font-weight: 600; }
 #article-container a { color: #d8b47d; }
 #rightside > div > button, #rightside > div > a { background: #414143; }
